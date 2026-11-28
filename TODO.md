@@ -1,0 +1,53 @@
+# TODO
+
+- [X] Simple UI
+- [ ] Basic settings
+- [ ] Settings saving
+- [ ] Connection progress bar. (Maybe including setting up sing-box?)
+- [ ] Activation button based on connection progress
+- [ ] Connection speed on main screen
+- [ ] Current Tor cicuit
+- [ ] Vendor sing-box
+- [ ] TUN mode
+- [ ] Crash TUN safety
+- [ ] Crash safety
+- [ ] Explore caps
+- [ ] Simple routing
+- [ ] GeoIP routing
+- [ ] Readme
+- [ ] Check for concurrent tor instance
+- [ ] Catch tor and sing-box errors
+- [ ] License and attributions
+- [ ] Capture Tor output
+- [ ] Statistics menu
+- [ ] Consistent UI
+- [ ] CLI mode
+- [ ] Sane default Tor config
+- [ ] Neuroreview
+- [ ] First Linux release
+- [ ] Default profile
+- [ ] Settings export
+- [ ] Exit node settings
+- [ ] Minimize Tor circuit latency by selecting node location
+- [ ] Compile script
+- [ ] Tor optimisation
+- [ ] Multiplexing ?
+- [ ] Crash safety
+- [ ] Sleep mode recovery
+- [ ] Mac release
+- [ ] Windows release
+- [ ] Tests
+- [ ] Non-portable release
+- [ ] Explore TUI library space
+- [ ] Explore non-python space
+- [ ] Explore snowflake space
+- [ ] CI/CD
+- [ ] Explore pluggable transports
+- [ ] Network latency tests
+- [ ] Profiling
+- [ ] Crash reports
+- [ ] Crowdsource statistics
+- [ ] Localization
+- [ ] AI policy
+- [ ] Built in speedtest
+- [ ] Stop procrastinating
