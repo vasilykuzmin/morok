@@ -6,12 +6,14 @@ from textual.containers import Container, Horizontal
 from textual.widgets import Button, Log, ContentSwitcher, Static
 
 from config import Config
+from configWidget import ConfigWidget
 from tor import Tor
 
 class Morok(App):
     CSS = '''
         #menu_bar {
             width: auto;
+            margin-right: 1;
         }
 
         #menu_main {
@@ -21,12 +23,14 @@ class Morok(App):
     '''
 
     def __init__(self):
+        super().__init__()
+
         self.config = Config()
         self.tor = Tor(self.config)
 
         self.active = False
 
-        super().__init__()
+        self.config_widget = ConfigWidget(self.config)
 
     def compose(self) -> ComposeResult:
         with Horizontal():
@@ -39,7 +43,7 @@ class Morok(App):
                 with Container(id='menu_main'):
                     yield Button("ON", id='main_activation', variant='success')
                 with Container(id='menu_settings'):
-                    yield from self.config.tor_config.compose()
+                    yield self.config_widget
                 with Container(id='menu_log'):
                     yield Log(id='tor_log')
 

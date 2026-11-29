@@ -2,7 +2,7 @@
 
 
 a = Analysis(
-    ['main.py', 'config.py'],
+    ['main.py'],
     pathex=[],
     binaries=[('build/tor', '.'), ('build/lyrebird', '.')],
     datas=[],
