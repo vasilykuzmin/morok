@@ -28,6 +28,10 @@ class ValueParameter(Widget):
     
     def get_json(self):
         return self.query_one(Input).value
+    
+    @on(Input.Changed)
+    def input_changed(self):
+        self.query_ancestor(ConfigWidget).update_save_status()
 
 
 class DictParameter(Widget):
@@ -109,8 +113,9 @@ class ListParameter(Widget):
     async def _on_add(self):
         value = build_widget_tree(self._template[0], deepcopy(self._template[0]))
         self._children.append(value)
-        container = self.query_one('#values', Vertical)
+        container = self.query_one('#values', VerticalGroup)
         await container.mount(self.make_row(value))
+        self.query_ancestor(ConfigWidget).update_save_status()
 
     @on(Button.Pressed, '.remove')
     async def _on_remove(self, event):
@@ -118,6 +123,7 @@ class ListParameter(Widget):
         value_widget = row.children[0]
         self._children = [v for v in self._children if v is not value_widget]
         await row.remove()
+        self.query_ancestor(ConfigWidget).update_save_status()
     
     def get_json(self):
         return [child.get_json() for child in self._children]
@@ -158,6 +164,17 @@ class ConfigWidget(Widget):
     @on(Button.Pressed, '#save')
     def save(self):
         new_config = self.widgets.get_json()
+
+        if self._config.config == new_config:
+            self.notify('Nothing new to save!', severity='warning')
+            return
+
         self._config.config = new_config
         self._config.save()
         self.notify('Saved', severity='information')
+    
+    def update_save_status(self):
+        if self.widgets.get_json() == self._config.config:
+            self.query_one(Button).variant = 'default'
+        else:
+            self.query_one(Button).variant = 'success'

@@ -4,7 +4,7 @@
 - [X] Basic settings
 - [X] Settings saving
 - [X] Convert tor settings to real settings
-- [ ] Settings save button color changing depending on new config data
+- [X] Settings save button color changing depending on new config data
 - [ ] Connection progress bar. (Maybe including setting up sing-box?)
 - [ ] Activation button based on connection progress
 - [ ] Connection speed on main screen
