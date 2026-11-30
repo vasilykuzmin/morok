@@ -5,8 +5,6 @@ import json
 
 class Config:
     def __init__(self, load_saved=True):
-        self.home_path = os.path.expanduser('~') + '/.morok'
-
         self.template = {
             'HomePath': f'{os.path.expanduser('~')}/.morok',
             'TOR': {
@@ -26,6 +24,11 @@ class Config:
                     'snowflake 192.0.2.5:80 2B280B23E1107BB62ABFC40DDCC8824814F80A72 fingerprint=2B280B23E1107BB62ABFC40DDCC8824814F80A72 sqsqueue=https://sqs.us-east-1.amazonaws.com/893902434899/snowflake-broker sqscreds=eyJhd3MtYWNjZXNzLWtleS1pZCI6IkFLSUE1QUlGNFdKSlhTN1lIRUczIiwiYXdzLXNlY3JldC1rZXkiOiI3U0RNc0pBNHM1RitXZWJ1L3pMOHZrMFFXV0lsa1c2Y1dOZlVsQ0tRIn0= ice=stun:stun.antisip.com:3478,stun:stun.epygi.com:3478,stun:stun.uls.co.za:3478,stun:stun.voipgate.com:3478,stun:stun.nextcloud.com:3478,stun:stun.bethesda.net:3478,stun:stun.nextcloud.com:443 utls-imitate=hellorandomizedalpn',
                     'snowflake 192.0.2.6:80 8838024498816A039FCBBAB14E6F40A0843051FA fingerprint=8838024498816A039FCBBAB14E6F40A0843051FA sqsqueue=https://sqs.us-east-1.amazonaws.com/893902434899/snowflake-broker sqscreds=eyJhd3MtYWNjZXNzLWtleS1pZCI6IkFLSUE1QUlGNFdKSlhTN1lIRUczIiwiYXdzLXNlY3JldC1rZXkiOiI3U0RNc0pBNHM1RitXZWJ1L3pMOHZrMFFXV0lsa1c2Y1dOZlVsQ0tRIn0= ice=stun:stun.antisip.com:3478,stun:stun.epygi.com:3478,stun:stun.uls.co.za:3478,stun:stun.voipgate.com:3478,stun:stun.nextcloud.com:3478,stun:stun.bethesda.net:3478,stun:stun.nextcloud.com:443 utls-imitate=hellorandomizedalpn',
                 ],
+            },
+            'SINGBOX': {
+                'log': {
+                    'level': 'info'
+                },
             }
         }
         self.config = deepcopy(self.template)
@@ -39,14 +42,14 @@ class Config:
     def render_torrc(self):
         torrc = ''
         for key, value in self.config['TOR'].items():
-            copy = deepcopy(value)
+            copy = str(deepcopy(value))
 
             assert type(key) is str, f'Invalid TOR config key type: {type(key)}: {key}'
             assert type(value) in (int, float, str, list), f'Invalid TOR config value type for key {key}: {type(value)}: {value}'
 
             if type(value) is list:
                 for actual_value in value:
-                    copy = deepcopy(actual_value)
+                    copy = str(deepcopy(actual_value))
 
                     assert type(copy) in (int, float, str), f'Invalid TOR config value type for key {key}: {type(copy)}: {copy}'
 
@@ -58,6 +61,31 @@ class Config:
 
                 torrc += f'{key} {copy}\n'
         return torrc
+
+    def render_singbox(self):
+        singbox_config = deepcopy(self.config['SINGBOX'])
+        singbox_config['inbounds'] = [
+            {
+                'listen': '127.0.0.1',
+                'listen_port': 2080,
+                'tag': 'mixed-in',
+                'type': 'mixed'
+            }
+        ]
+        singbox_config['outbounds'] = [
+            {
+                "type": "socks",
+                "tag": "proxy",
+                "server": "127.0.0.1",
+                "server_port": 9050,
+            },
+            {
+                'tag': 'direct',
+                'type': 'direct'
+            }
+        ]
+
+        return json.dumps(singbox_config)
 
     def save(self):
         with open(self.config['HomePath'] + '/config.json', 'w') as f:

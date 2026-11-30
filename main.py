@@ -8,6 +8,8 @@ from textual.widgets import Button, Log, ContentSwitcher, Static
 from config import Config
 from configWidget import ConfigWidget
 from tor import Tor
+from singbox import SingBox
+
 
 class Morok(App):
     CSS = '''
@@ -27,6 +29,7 @@ class Morok(App):
 
         self.config = Config()
         self.tor = Tor(self.config)
+        self.singbox = SingBox(self.config)
 
         self.active = False
 
@@ -37,15 +40,18 @@ class Morok(App):
             with Container(id='menu_bar'):
                 yield Button("MAIN", id='menu_main')
                 yield Button("SETTINGS", id='menu_settings')
-                yield Button("LOG", id='menu_log')
+                yield Button("TOR LOG", id='menu_tor_log')
+                yield Button("SING LOG", id='menu_singbox_log')
 
             with ContentSwitcher(initial='menu_main'):
                 with Container(id='menu_main'):
                     yield Button("ON", id='main_activation', variant='success')
                 with Container(id='menu_settings'):
                     yield self.config_widget
-                with Container(id='menu_log'):
+                with Container(id='menu_tor_log'):
                     yield Log(id='tor_log')
+                with Container(id='menu_singbox_log'):
+                    yield Log(id='singbox_log')
 
     def on_ready(self):
         self.update()
@@ -54,8 +60,10 @@ class Morok(App):
     def update(self):
         if self.tor.active:
             self.query_one('#tor_log').write(self.tor.get_stdout())
-    
-    @on(Button.Pressed, "#menu_main,#menu_settings,#menu_log")
+        if self.singbox.active:
+            self.query_one('#singbox_log').write(self.singbox.get_stdout())
+
+    @on(Button.Pressed, "#menu_main,#menu_settings,#menu_tor_log,#menu_singbox_log")
     def switch_menu(self, event):
         self.query_one(ContentSwitcher).current = event.button.id
 
@@ -66,11 +74,13 @@ class Morok(App):
             self.query_one('#main_activation').label = 'OFF'
             self.active = True
             self.tor.start()
+            self.singbox.start()
         else:
             self.query_one('#main_activation').variant = 'success'
             self.query_one('#main_activation').label = 'ON'
             self.active = False
             self.tor.stop()
+            self.singbox.stop()
 
 
 if __name__ == "__main__":

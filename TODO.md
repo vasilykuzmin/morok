@@ -5,11 +5,13 @@
 - [X] Settings saving
 - [X] Convert tor settings to real settings
 - [X] Settings save button color changing depending on new config data
-- [ ] Connection progress bar. (Maybe including setting up sing-box?)
-- [ ] Activation button based on connection progress
-- [ ] Connection speed on main screen
-- [ ] Current Tor cicuit
-- [ ] Vendor sing-box
+- [ ] Restart tor/singbox on config change
+- [ ] Fix sing-box log width
+- [ ] Fix empty int setting field crash
+- [ ] Omit empty string fields from rendering in sing-box config
+- [ ] Default profile
+- [ ] Crash safety
+- [X] Vendor sing-box
 - [ ] TUN mode
 - [ ] Crash TUN safety
 - [ ] Crash safety
@@ -28,14 +30,16 @@
 - [ ] Sane default Tor config
 - [ ] Neuroreview
 - [ ] First Linux release
-- [ ] Default profile
+- [ ] Connection progress bar. (Maybe including setting up sing-box?)
+- [ ] Activation button based on connection progress
+- [ ] Connection speed on main screen
+- [ ] Current Tor cicuit
 - [ ] Settings export
 - [ ] Exit node settings
 - [ ] Minimize Tor circuit latency by selecting node location
 - [ ] Compile script
 - [ ] Tor optimisation
 - [ ] Multiplexing ?
-- [ ] Crash safety
 - [ ] Sleep mode recovery
 - [ ] Mac release
 - [ ] Windows release
@@ -54,3 +58,4 @@
 - [ ] AI policy
 - [ ] Built in speedtest
 - [ ] Stop procrastinating
+- [ ] Random cool animation on main screen

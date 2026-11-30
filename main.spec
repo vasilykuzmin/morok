@@ -4,7 +4,7 @@
 a = Analysis(
     ['main.py'],
     pathex=[],
-    binaries=[('build/tor', '.'), ('build/lyrebird', '.')],
+    binaries=[('build/tor', '.'), ('build/lyrebird', '.'), ('build/sing-box', '.')],
     datas=[],
     hiddenimports=[],
     hookspath=[],

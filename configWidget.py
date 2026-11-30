@@ -14,6 +14,13 @@ class ValueParameter(Widget):
         height: auto;
     }
     '''
+
+    TYPE_MAP = {
+        int: 'integer',
+        float: 'number',
+        str: 'text',
+    }
+
     def __init__(self, template, config):
         super().__init__()
 
@@ -21,13 +28,13 @@ class ValueParameter(Widget):
         assert type(config) in (int, float, str)
 
         self._value = config
-        self._type = 'text'
-    
+        self._type = type(template)
+
     def compose(self):
-        yield Input(value=str(self._value), type=self._type)
-    
+        yield Input(value=str(self._value), type=ValueParameter.TYPE_MAP[self._type])
+
     def get_json(self):
-        return self.query_one(Input).value
+        return self._type(self.query_one(Input).value)
     
     @on(Input.Changed)
     def input_changed(self):
