@@ -24,11 +24,11 @@ class Tor:
         assert self.config is not None, f'Tor\'s config is not set'
         assert not self.active, f'Tor is already running'
 
-        with open(f'{self.config.home_path}/torrc', 'w') as f:
+        with open(f'{self.config.config['HomePath']}/torrc', 'w') as f:
             f.write(self.config.render_torrc())
 
         self.tor_process = subprocess.Popen(
-            [self.get_tor_path(), '-f', f'{self.config.home_path}/torrc'],
+            [self.get_tor_path(), '-f', f'{self.config.config['HomePath']}/torrc'],
             stdout=subprocess.PIPE,
             text=True
         )
@@ -39,7 +39,7 @@ class Tor:
     def stop(self):
         assert self.active, f'Tor is not active!'
 
-        self.tor_process.kill()
+        self.tor_process.terminate()
         self.active = False
 
     def get_stdout(self):

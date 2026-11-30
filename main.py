@@ -85,4 +85,12 @@ class Morok(App):
 
 if __name__ == "__main__":
     app = Morok()
-    app.run()
+    try:
+        app.run()
+    except Exception as e:
+        print(f'App terminated with exception: {e}')
+
+    if app.tor.active:
+        app.tor.stop()
+    if app.singbox.active:
+        app.singbox.stop()

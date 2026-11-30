@@ -24,14 +24,14 @@ class SingBox:
         assert self.config is not None, f'Singbox\'s config is not set'
         assert not self.active, f'Singbox is already running'
 
-        if not os.path.exists(f'{self.config.home_path}/singbox'):
-            os.makedirs(f'{self.config.home_path}/singbox')
+        if not os.path.exists(f'{self.config.config['HomePath']}/singbox'):
+            os.makedirs(f'{self.config.config['HomePath']}/singbox')
 
-        with open(f'{self.config.home_path}/singbox.json', 'w') as f:
+        with open(f'{self.config.config['HomePath']}/singbox.json', 'w') as f:
             f.write(self.config.render_singbox())
 
         self.singbox_process = subprocess.Popen(
-            [self.get_singbox_path(), 'run', '-c', f'{self.config.home_path}/singbox.json', '-D', f'{self.config.home_path}/singbox'],
+            [self.get_singbox_path(), 'run', '-c', f'{self.config.config['HomePath']}/singbox.json', '-D', f'{self.config.config['HomePath']}/singbox'],
             # stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True
@@ -39,11 +39,11 @@ class SingBox:
         os.set_blocking(self.singbox_process.stderr.fileno(), False)
 
         self.active = True
-    
+
     def stop(self):
         assert self.active, f'Singbox is not active!'
 
-        self.singbox_process.kill()
+        self.singbox_process.terminate()
         self.active = False
 
     def get_stdout(self):

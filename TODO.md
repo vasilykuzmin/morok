@@ -10,11 +10,9 @@
 - [ ] Fix empty int setting field crash
 - [ ] Omit empty string fields from rendering in sing-box config
 - [ ] Default profile
-- [ ] Crash safety
+- [X] Crash safety
 - [X] Vendor sing-box
 - [ ] TUN mode
-- [ ] Crash TUN safety
-- [ ] Crash safety
 - [ ] Warnings for configs not corresponding to template
 - [ ] Explore caps
 - [ ] Simple routing
@@ -30,6 +28,7 @@
 - [ ] Sane default Tor config
 - [ ] Neuroreview
 - [ ] First Linux release
+- [ ] Massive refactor
 - [ ] Connection progress bar. (Maybe including setting up sing-box?)
 - [ ] Activation button based on connection progress
 - [ ] Connection speed on main screen
